@@ -2,6 +2,7 @@
 
 ## اعتمادات العرض والتحريك
 
+- [صور تجربة الكرسي الأربع](../web/public/media/armchair/) من مجموعة Amazon Berkeley Objects نفسها. ترتيب لقطات المنتج هو الأمام `51i5s4mzkQL` واليمين `51ASLwdBBhL` والخلف `51OxjjhFdPL` واليسار `51M8A46sg8L`. تغيّرت أسماء الملفات لبيان ترتيبها. تخضع اللقطات والصور المشتقة منها لترخيص [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - تعرض [الواجهة](../screenshots/armchair.png) و[الجانب](../screenshots/armchair-right.png) مجسّمًا أُعيد بناؤه من لقطات المنتج `a15a5e55` من [Amazon Berkeley Objects، مجموعة الدوران](https://huggingface.co/datasets/huggingface/amazon-berkeley-objects/viewer/spins/train?row=200515) بإعداد Amazon وBerkeley. تشمل التعديلات قصّ الخلفية وتقدير العمق وتركيب الخامة. [المصدر وبيان الترخيص](https://amazon-berkeley-objects.s3.amazonaws.com/index.html) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 - رسم [استوديو الحركة](../web/public/motion.svg) متجهي أُعدّ للمشروع. أصول التتبع ومعرّفات النماذج ومصادرها في [تقرير الاستوديو](MOTION.md).
 

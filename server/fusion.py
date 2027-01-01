@@ -269,7 +269,7 @@ def choose_shape(views, quality):
     return first, False
 
 
-def reconstruct(images, quality, hair=0):
+def reconstruct(images, quality, hair=0, seating=True):
     require(quality in neural3d.LEVELS and 2 <= len(images) <= 4)
     views = []
     for i, (im, _) in enumerate(images):
@@ -278,6 +278,12 @@ def reconstruct(images, quality, hair=0):
         if i in (1, 2):
             rgb, mask = rgb[:, ::-1].copy(), mask[:, ::-1].copy()
         views.append((rgb, mask))
+    if seating and hair <= 0 and len(views) == 4:
+        from . import upholstery
+
+        dimensions = upholstery.measure(views)
+        if dimensions is not None:
+            return upholstery.build(views, dimensions, quality)
     region = portrait3d.locate(*views[0], hair)
     views, anchor = portrait3d.fix_views(registration3d.register(views), region)
     n = neural3d.LEVELS[quality]

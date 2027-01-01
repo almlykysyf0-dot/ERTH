@@ -992,6 +992,7 @@ def reconstruct(
     method: str = Form("hull"),
     rounding: int = Form(65, ge=0, le=100),
     textured: bool = Form(False),
+    seating: bool = Form(True),
     hair: int = Form(0, ge=-1, le=40),
     quality: str = Form("balanced"),
 ):
@@ -1015,7 +1016,7 @@ def reconstruct(
             if not neural3d.INFERENCE.acquire(blocking=False):
                 fail("busy3d", 429)
             try:
-                data = fusion.reconstruct(images, quality, hair)
+                data = fusion.reconstruct(images, quality, hair, seating)
             finally:
                 neural3d.INFERENCE.release()
         else:

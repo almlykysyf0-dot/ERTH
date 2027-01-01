@@ -604,7 +604,13 @@ function Builder({
     m.userData = neural
       ? { mode, quality: neural.quality, projected: neural.detail }
       : source.result
-        ? { mode, views: source.result.views, units: 'relative', disparityPx: source.result.disparity }
+        ? {
+            mode,
+            views: source.result.views,
+            panelled: source.result.panelled,
+            units: 'relative',
+            disparityPx: source.result.disparity,
+          }
         : pot
           ? { mode, width, wall, back: 'Assumed symmetry' }
           : { mode, depth, invert, height: 'Image luminance' }

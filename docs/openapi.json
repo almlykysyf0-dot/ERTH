@@ -2750,6 +2750,11 @@
             "title": "Textured",
             "default": false
           },
+          "seating": {
+            "type": "boolean",
+            "title": "Seating",
+            "default": true
+          },
           "hair": {
             "type": "integer",
             "maximum": 40.0,

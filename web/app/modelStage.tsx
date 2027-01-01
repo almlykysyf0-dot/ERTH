@@ -193,7 +193,9 @@ export function ModelStage({ model, vessel, source, views, photoOnly, setPhoto, 
           ? Math.PI / 2 - 0.0001
           : side === 'bottom'
             ? -Math.PI / 2 + 0.0001
-            : 0
+            : current.current.userData.panelled && side === 'front'
+              ? 0.16
+              : 0
         : pot
           ? 0.37
           : 0.1
@@ -208,7 +210,7 @@ export function ModelStage({ model, vessel, source, views, photoOnly, setPhoto, 
         : pot
           ? 0
           : 0.22
-      const d = fitDistance(
+      const distance = fitDistance(
         shape,
         center,
         yaw,
@@ -216,6 +218,8 @@ export function ModelStage({ model, vessel, source, views, photoOnly, setPhoto, 
         camera,
         surface.clientWidth || pane.current?.clientWidth || 1,
       )
+      // Leave room for the far feet and back when the front is rotated.
+      const d = distance * (current.current.userData.panelled && side === 'front' ? 1.075 : 1)
       orbit.enableDamping = false
       orbit.update()
       orbit.enableDamping = true

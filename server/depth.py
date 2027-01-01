@@ -158,9 +158,10 @@ def atlas(photos, weights, x, y, z, assigned=None):
         h, w = photos[slot].shape[:2]
         u = z if i % 2 else x
         # Suppress UV projection at grazing angles and focus it on one camera per face.
-        visible = (normal > 0.66) & (normal > 1.65 * np.abs(weights[(i + 1) % 4]))
         if assigned is not None:
             visible = assigned == i + 1
+        else:
+            visible = (normal > 0.66) & (normal > 1.65 * np.abs(weights[(i + 1) % 4]))
         region[visible] = slot + 1
         uv[visible, 0] = (slot % 2) * block_w + 6 + np.clip(u[visible], 0, 1) * (w - 1)
         uv[visible, 1] = (slot // 2) * block_h + 6 + np.clip(y[visible], 0, 1) * (h - 1)

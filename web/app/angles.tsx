@@ -92,6 +92,7 @@ export function QualitySetting({
 }
 
 export type Reconstruction = {
+  panelled?: boolean
   settings: string
   photo: File
   shape?: T.BufferGeometry
@@ -127,6 +128,7 @@ export function Angles({
 }) {
   const { t } = useLang()
   const [hair, setHair] = useState(0)
+  const [seat, setSeat] = useState(true)
   const [selectedQuality, setQuality] = useState<string>(),
     [rounding, round] = useState(65),
     [working, wait] = useState(false),
@@ -143,6 +145,7 @@ export function Angles({
     if (!files.length) {
       setQuality(undefined)
       setHair(0)
+      setSeat(true)
     }
     fail('')
     return () => links.forEach((link) => URL.revokeObjectURL(link))
@@ -156,7 +159,7 @@ export function Angles({
   }, [files])
   const labels = useViewLabels(stereo)
   const locked = working || busy
-  const settings = stereo ? mode : mode + '-' + (fusion ? quality + '-' + hair : rounding)
+  const settings = stereo ? mode : mode + '-' + (fusion ? quality + '-' + hair + '-' + seat : rounding)
   const changed = result && result.settings !== settings
   function choose(index = -1) {
     at(index)
@@ -177,6 +180,26 @@ export function Angles({
       fail(e.message)
     }
   }
+  async function tryExample(chair: boolean) {
+    wait(true)
+    fail('')
+    try {
+      const selected = chair
+        ? await Promise.all(
+            ['01-Front', '02-Right', '03-Back', '04-Left'].map(async (name) => {
+              const reply = await fetch('/media/armchair/' + name + '.jpg')
+              if (!reply.ok) throw Error('sample')
+              return new File([await reply.blob()], name + '.jpg', { type: 'image/jpeg' })
+            }),
+          )
+        : await sampleViews()
+      change(selected)
+    } catch {
+      fail('invalid')
+    } finally {
+      wait(false)
+    }
+  }
   async function build() {
     if (locked) return
     wait(true)
@@ -190,6 +213,7 @@ export function Angles({
       if (fusion) {
         form.append('quality', quality)
         form.append('hair', String(hair))
+        form.append('seating', String(seat))
       }
       form.append('rounding', String(rounding))
       if (!stereo) form.append('textured', 'true')
@@ -216,7 +240,14 @@ export function Angles({
         const map = mesh.material.map
         if (map) map.anisotropy = 4
         mesh.material.dispose()
-        if (current.current === files) done({ ...base, shape: mesh.geometry, map, file: data })
+        if (current.current === files)
+          done({
+            ...base,
+            shape: mesh.geometry,
+            map,
+            file: data,
+            panelled: mesh.userData.structure === 'upholstery',
+          })
         else {
           mesh.geometry.dispose()
           map?.dispose()
@@ -268,19 +299,20 @@ export function Angles({
             className="textlink"
             data-testid="sample-angles"
             disabled={locked}
-            onClick={async () => {
-              wait(true)
-              try {
-                change(await sampleViews())
-              } catch {
-                fail('invalid')
-              } finally {
-                wait(false)
-              }
-            }}
+            onClick={() => tryExample(false)}
           >
             {working ? <LoaderCircle className="spin" /> : <Play />}
             {t('جرّب مثالًا بأربع صور', 'Try a four-photo example')}
+          </button>
+          <button
+            type="button"
+            className="textlink"
+            disabled={locked}
+            data-testid="sample-seat"
+            onClick={() => tryExample(true)}
+          >
+            <Play />
+            {t('جرّب الكرسي من أربع زوايا', 'Try a chair from four views')}
           </button>
         </>
       ) : (
@@ -426,6 +458,18 @@ export function Angles({
             <div className="neural-options">
               <QualitySetting id="fusion-quality" value={quality} disabled={locked} change={setQuality} />
               <HairSetting value={hair} change={setHair} disabled={locked} />
+              {files.length === 4 && hair <= 0 && (
+                <label className="row" style={{ gridColumn: '1 / -1' }}>
+                  <input
+                    type="checkbox"
+                    data-testid="fit-seating"
+                    checked={seat}
+                    disabled={locked}
+                    onChange={(e) => setSeat(e.target.checked)}
+                  />
+                  {t('التعرّف على المقاعد المنجّدة', 'Detect upholstered seating')}
+                </label>
+              )}
             </div>
           )}
           {mode === 'hull' && (
@@ -527,13 +571,21 @@ export function DepthInfo({ r }: { r: Reconstruction }) {
   ) : (
     <div className="depth-info">
       <strong>
-        {r.fusion ? t('دمج ذكي', 'AI fusion') : t('بناء سريع', 'Quick build')} ·{' '}
-        {r.views === 2 ? t('صورتان', '2 photos') : num(r.views) + t(' صور', ' photos')}
+        {r.panelled
+          ? t('دمج ذكي · مقعد منجّد', 'AI fusion · Upholstered seat')
+          : r.fusion
+            ? t('دمج ذكي', 'AI fusion')
+            : t('بناء سريع', 'Quick build')}{' '}
+        · {r.views === 2 ? t('صورتان', '2 photos') : num(r.views) + t(' صور', ' photos')}
       </strong>
       <p>
         {t(
-          'اختر جهة ثم اضغط «الصورة» لمقارنتها بلقطتك. الأجزاء غير المصوّرة تقديرية.',
-          'Choose a side, then select Photo to compare it with your shot. Unseen areas are estimated.',
+          r.panelled
+            ? 'فُصلت الوسادة والظهر والذراعان والأرجل اعتمادًا على صورك. اضغط «الصورة» للمقارنة. عمق المقعد والأجزاء المحجوبة تقديرية.'
+            : 'اختر جهة ثم اضغط «الصورة» لمقارنتها بلقطتك. الأجزاء غير المصوّرة تقديرية.',
+          r.panelled
+            ? 'The cushion, back, arms and legs were fitted separately. Select Photo to compare. Seat depth and hidden areas are estimates.'
+            : 'Choose a side, then select Photo to compare it with your shot. Unseen areas are estimated.',
         )}
       </p>
     </div>
