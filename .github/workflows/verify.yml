@@ -1,12 +1,14 @@
 name: ERTH verification
 on:
   push:
+    branches: [main]
   pull_request:
 permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    # Match the Chromium target bundled with the project's Playwright version.
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
