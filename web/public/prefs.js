@@ -1,0 +1,1 @@
+(function(){const d=document.documentElement;try{const l=localStorage.erthLang||'ar';d.lang=l;d.dir=l==='ar'?'rtl':'ltr';d.dataset.theme=localStorage.erthTheme||'dark'}catch{d.dataset.theme='dark'}})()

@@ -1,0 +1,50 @@
+{
+  "name": "erth-web",
+  "private": true,
+  "dependencies": {
+    "@fontsource-variable/inter": "5.3.2",
+    "@fontsource/amiri": "5.3.1",
+    "@fontsource/cairo": "6.0.0",
+    "@fontsource/ibm-plex-sans-arabic": "5.3.1",
+    "@fontsource/lalezar": "6.0.0",
+    "@fontsource/lateef": "6.0.0",
+    "@fontsource/montserrat": "6.0.0",
+    "@fontsource/noto-naskh-arabic": "6.0.0",
+    "@fontsource/playfair-display": "6.0.0",
+    "@fontsource/reem-kufi": "6.0.0",
+    "@fontsource/tajawal": "6.0.0",
+    "@mediapipe/tasks-vision": "0.10.22-rc.20250304",
+    "@types/node": "22.20.7",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@types/three": "0.183.1",
+    "@xyflow/react": "12.12.1",
+    "esbuild": "0.25.12",
+    "lucide-react": "0.577.0",
+    "prettier": "3.8.1",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "three": "0.183.2",
+    "typescript": "5.9.3",
+    "wavesurfer.js": "7.12.12",
+    "zustand": "5.1.1"
+  },
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node compact.mjs",
+    "compact": "node compact.mjs",
+    "check": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint app",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.60.0",
+    "@testing-library/dom": "10.4.2",
+    "@testing-library/react": "16.3.3",
+    "@typescript-eslint/parser": "8.77.0",
+    "eslint": "9.39.5",
+    "jsdom": "26.1.0",
+    "vitest": "3.2.6"
+  }
+}

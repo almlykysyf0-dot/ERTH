@@ -1,0 +1,416 @@
+/* Controls shared by the image studio and object lab */
+.view-pending {
+  padding: 26px;
+  display: grid;
+  place-content: center;
+  gap: 18px;
+  text-align: center;
+  color: var(--muted);
+}
+.view-pending > div {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.view-pending figure {
+  position: relative;
+  margin: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--raised);
+}
+.view-pending img {
+  width: 100%;
+  height: min(25vh, 218px);
+  object-fit: contain;
+}
+.view-pending figcaption {
+  position: absolute;
+  top: 8px;
+  inset-inline-start: 8px;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+  border-radius: 50%;
+  color: var(--accent);
+}
+.angle-list a {
+  display: flex;
+  align-items: center;
+}
+.angle-list a svg,
+.angle-list > div > div button svg {
+  height: 13px;
+  width: 13px;
+}
+.angle-list > div > div {
+  gap: 0 !important;
+}
+.angles .textlink {
+  font-size: 13px;
+  justify-self: start;
+}
+@media (min-width: 761px) {
+  .sculpt:not(.in-editor) {
+    overflow: clip;
+  }
+  .sculpt:not(.in-editor) .sculpt-stage {
+    position: sticky;
+    top: 70px;
+    align-self: start;
+    height: clamp(430px, calc(100dvh - 290px), 770px);
+  }
+  .sculpt:not(.in-editor) .sculpt-settings {
+    align-self: start;
+  }
+  .sculpt.multiple .sculpt-drop span,
+  .sculpt.multiple .sculpt-drop small {
+    display: none;
+  }
+  .sculpt.multiple .sculpt-drop {
+    padding: 5px;
+    border: 0;
+    background: none;
+  }
+  .sculpt.multiple .sculpt-drop .btn {
+    min-height: 36px;
+    font-size: 14px;
+    width: 100%;
+  }
+}
+@media (max-width: 760px) {
+  .view-pending img {
+    height: 115px;
+  }
+  .view-pending {
+    padding: 8px;
+    gap: 8px;
+  }
+}
+
+.tools .theme-orb {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--text);
+  box-shadow:
+    0 0 0 4px var(--raised),
+    0 0 0 5px var(--line);
+  transition: transform 0.25s var(--ease);
+}
+.tools button:hover .theme-orb {
+  transform: scale(1.13);
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root.orb-active::view-transition-old(root),
+  :root.orb-active::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  :root.orb-active::view-transition-new(root) {
+    animation: reveal-orb 0.55s var(--ease) both;
+  }
+  @keyframes reveal-orb {
+    from {
+      clip-path: circle(0 at var(--orb-x) var(--orb-y));
+    }
+    to {
+      clip-path: circle(147vmax at var(--orb-x) var(--orb-y));
+    }
+  }
+}
+.angles,
+.depth-info,
+.recipe-info,
+.read-result,
+.recipe-shortcuts {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  align-content: start;
+}
+.angles,
+.recipe-info,
+.depth-info {
+  border: var(--edge);
+  border-radius: 13px;
+  padding: 12px;
+  background: var(--bg);
+}
+.angles > div.row {
+  justify-content: space-between;
+}
+.angles strong,
+.depth-info strong {
+  font-size: 15px;
+}
+.angles p,
+.depth-info p,
+.angles small,
+.depth-info small,
+.recipe-info p,
+.type-options p,
+.read-result small {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.68;
+}
+.angles p.bad {
+  color: var(--danger);
+}
+.angles .sculpt-modes {
+  margin: 0;
+}
+.angles .sculpt-modes button {
+  padding: 6px;
+  font-size: 13px;
+}
+.angle-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+}
+.angle-list > div,
+.angle-list > button {
+  border: var(--edge);
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 0;
+  background: var(--panel);
+}
+.angle-list > button {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: var(--accent);
+  font-size: 12px;
+  gap: 6px;
+}
+.angle-list button {
+  font-size: 12px;
+}
+.angle-list > div > button {
+  width: 100%;
+}
+.angle-list img {
+  height: 54px;
+  width: 100%;
+  object-fit: contain;
+  background: var(--raised);
+}
+.angle-list > div > div {
+  display: flex;
+  justify-content: space-around;
+  gap: 4px;
+}
+.angle-list > div > div button {
+  padding: 4px;
+}
+.angle-list > div > div svg {
+  width: 14px;
+  height: 14px;
+}
+.angle-list button:hover {
+  color: var(--accent);
+}
+.depth-info canvas {
+  width: 100%;
+  height: 108px;
+  object-fit: contain;
+}
+.depth-info details,
+.depth-info label {
+  font-size: 13px;
+  margin: 4px 0;
+  cursor: pointer;
+}
+.depth-info input {
+  width: 100%;
+  padding: 5px;
+}
+.depth-info output {
+  color: var(--accent);
+}
+.ps-paper textarea.inline-type {
+  display: block;
+  position: absolute;
+  z-index: 6;
+  text-align: center;
+  margin: 0;
+  resize: none;
+  background: var(--panel);
+  color: var(--text);
+  border: 1.5px solid var(--accent);
+  box-shadow: 0 3px 18px #0004;
+  outline: none;
+  min-width: 40px;
+  padding: 3px;
+  border-radius: 4px;
+  max-width: none;
+  white-space: pre;
+  overflow: auto;
+}
+.ps-props .frame-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.ps-props .frame-options button {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 2px;
+  gap: 6px;
+  font-size: 12px;
+}
+.ps-props .frame-options button svg {
+  height: 26px;
+  width: 26px;
+  fill: color-mix(in srgb, var(--accent) 9%, transparent);
+  stroke-width: 1.5;
+}
+.ps-props .btn[aria-pressed='true'],
+.fit-options button[aria-pressed='true'] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 13%, var(--panel));
+}
+.fit-options {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  background: var(--bg);
+  border: var(--edge);
+  border-radius: 10px;
+}
+.fit-options button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  flex: 1;
+  font-size: 13px;
+  padding: 5px;
+}
+.recipe-shortcuts .btn {
+  font-size: 14px;
+  justify-content: flex-start;
+  color: var(--accent);
+  padding: 10px 12px;
+}
+.word-map,
+.read-region {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  cursor: text;
+  -webkit-tap-highlight-color: transparent;
+}
+.word-map:focus:not(:focus-visible) {
+  outline: none;
+}
+.word-map button,
+.ps .ps-board .word-map button {
+  position: absolute;
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  outline: none;
+  border-radius: 1px;
+  cursor: text;
+  background: transparent;
+  transition: none;
+}
+.word-map button:hover:not(:disabled),
+.ps .ps-board .word-map button:hover:not(:disabled) {
+  background: rgb(35 154 240 / 10%);
+  box-shadow: 0 1px #2189d1;
+}
+.word-map button[aria-pressed='true'],
+.ps .ps-board .word-map button[aria-pressed='true']:not(:disabled) {
+  background: rgb(43 153 255 / 27%);
+  box-shadow: 0 1px #2189d1;
+}
+.word-map button:focus-visible,
+.ps .ps-board .word-map button:focus-visible {
+  outline: 1px solid #2189d1;
+}
+.read-region {
+  cursor: crosshair;
+}
+.read-region span {
+  position: absolute;
+  pointer-events: none;
+  border: 2px solid #168fde;
+  box-shadow: 0 0 0 1px white;
+  background: rgb(45 156 220 / 8%);
+}
+.read-result textarea,
+.read-result .btn {
+  width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.read-result textarea,
+.read-selection p {
+  line-height: 1.6;
+  unicode-bidi: plaintext;
+  text-align: start;
+  user-select: text;
+}
+.read-result textarea::selection,
+.read-selection p::selection {
+  background: rgb(43 153 255 / 27%);
+  color: inherit;
+}
+.read-selection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px;
+  min-width: 0;
+}
+.read-review {
+  grid-column: 1/-1;
+}
+.read-review .row {
+  justify-content: space-between;
+  gap: 8px;
+}
+.read-review form {
+  gap: 8px;
+}
+.read-review .textlink {
+  font-size: 13px;
+}
+.read-review input::selection {
+  background: rgb(43 153 255 / 27%);
+  color: inherit;
+}
+.read-selection p {
+  grid-column: 1/-1;
+  margin: 0;
+  max-height: 126px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.type-options p {
+  margin: 9px 0;
+}
+.type-options .type-grid small {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+@media (min-width: 961px) {
+  .ps-rail button {
+    min-height: clamp(48px, calc((100dvh - 152px) / 12), 78px);
+    gap: 4px;
+  }
+}

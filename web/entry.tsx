@@ -1,0 +1,13 @@
+import { createRoot } from 'react-dom/client'
+import './app/base.css'
+import './app/motion/motion.css'
+import './app/workspace.css'
+import './app/responsive.css'
+import './app/photo.css'
+import './app/creative.css'
+import './app/sculpt.css'
+import './app/editions.css'
+import './app/vector.css'
+import './app/workbench.css'
+import Site from './app/page'
+createRoot(document.getElementById('root')!).render(<Site />)

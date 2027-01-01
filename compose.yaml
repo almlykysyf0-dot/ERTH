@@ -1,0 +1,45 @@
+services:
+  database:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: erth
+      POSTGRES_DB: erth
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Choose a random alphanumeric POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U erth"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+    restart: unless-stopped
+  erth:
+    build: .
+    ports:
+      - "127.0.0.1:8755:8755"
+    volumes:
+      - vault:/app/data
+    environment:
+      DATABASE_URL: postgresql+psycopg://erth:${POSTGRES_PASSWORD}@database/erth
+      ERTH_ENV: ${ERTH_ENV:-local}
+      ERTH_ORIGIN: ${ERTH_ORIGIN:-}
+      ERTH_WORKERS: ${ERTH_WORKERS:-2}
+      ERTH_LIMIT_MB: ${ERTH_LIMIT_MB:-180}
+      ERTH_QUOTA_MB: ${ERTH_QUOTA_MB:-2048}
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 250
+    mem_limit: 6g
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://127.0.0.1:8755/api/health',timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 4
+volumes:
+  pgdata:
+  vault:

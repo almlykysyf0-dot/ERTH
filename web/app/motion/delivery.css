@@ -1,0 +1,162 @@
+.motion-delivery {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(18px, 2vw, 30px);
+}
+.motion-send,
+.motion-proof,
+.motion-send fieldset,
+.motion-progress,
+.motion-actions {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.motion-proof {
+  gap: 10px;
+}
+.motion-proof > div:first-child {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: clamp(230px, 45vh, 420px);
+  border: var(--edge);
+  overflow: hidden;
+  border-radius: 14px;
+  background-color: var(--bg);
+  background-image: repeating-conic-gradient(
+    color-mix(in srgb, var(--text) 5%, transparent) 0 25%,
+    transparent 0 50%
+  );
+  background-size: 20px 20px;
+}
+.motion-proof canvas {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  object-fit: contain;
+}
+.motion-delivery small {
+  display: block;
+  font-size: 13px;
+  line-height: 1.65;
+  font-weight: 400;
+  color: var(--muted);
+}
+.motion-delivery bdi {
+  direction: ltr;
+  font-variant-numeric: tabular-nums;
+}
+.motion-send fieldset {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+.motion-send label {
+  font-size: 14px;
+  min-width: 0;
+  color: var(--text);
+}
+.motion-send label:not(.md-detail) {
+  display: block;
+}
+.motion-send :is(select, input:not([type='checkbox'])) {
+  display: block;
+  margin-block-start: 5px;
+  height: 42px;
+  line-height: 1.2;
+  width: 100%;
+  min-width: 0;
+  font-size: 14px;
+  padding: 7px 10px;
+  border: var(--edge);
+  border-radius: 10px;
+  background-color: var(--bg);
+  color: var(--text);
+}
+.motion-send input[type='range'] {
+  accent-color: var(--accent);
+}
+.motion-send input[type='color'] {
+  cursor: pointer;
+  padding: 4px 7px;
+}
+.motion-send .md-detail {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 32px;
+  color: var(--accent);
+}
+.motion-send .md-detail input {
+  margin: 0;
+  width: 17px;
+  height: 17px;
+  accent-color: var(--accent);
+}
+.motion-send .md-full {
+  grid-column: 1/-1;
+}
+.motion-estimate {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-radius: 12px;
+  background: var(--raised);
+  padding: 12px 14px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.motion-estimate svg {
+  color: var(--accent);
+  flex: none;
+}
+.motion-send p[role='alert'] {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--accent);
+  margin: 0;
+}
+.motion-progress {
+  font-size: 14px;
+  gap: 4px;
+}
+.motion-progress progress {
+  height: 7px;
+  width: 100%;
+  accent-color: var(--accent);
+}
+.motion-actions {
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+}
+@media (max-width: 710px) {
+  .motion-delivery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .motion-proof > div:first-child {
+    height: clamp(110px, 22vh, 190px);
+  }
+  .motion-send fieldset {
+    gap: 10px;
+  }
+  .motion-send :is(select, input:not([type='checkbox'])) {
+    font-size: 13px;
+  }
+  .motion-delivery small {
+    font-size: 12px;
+  }
+}
+@media (max-width: 390px) {
+  .motion-actions .btn {
+    padding-inline: 9px;
+    font-size: 13px;
+  }
+  .motion-send label {
+    font-size: 13px;
+  }
+}

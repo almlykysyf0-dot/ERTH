@@ -1,0 +1,35 @@
+{
+  "source": "aged.jpg",
+  "sha256": "7a018e229b968dbec6326f341661d44bd5878802333857f15734faa13dfb109f",
+  "width": 1536,
+  "height": 1024,
+  "filters": {
+    "median": {
+      "value": 1,
+      "filter_ms": 3.15,
+      "mse": 117.8332,
+      "psnr": 27.418,
+      "ssim": 0.636775,
+      "contrast": 30.99,
+      "focus": 356.41
+    },
+    "clahe": {
+      "value": 2,
+      "filter_ms": 63.46,
+      "mse": 1981.6377,
+      "psnr": 15.161,
+      "ssim": 0.699185,
+      "contrast": 48.35,
+      "focus": 3648.43
+    },
+    "sharpen": {
+      "value": 80,
+      "filter_ms": 19.18,
+      "mse": 101.5044,
+      "psnr": 28.066,
+      "ssim": 0.894506,
+      "contrast": 33.29,
+      "focus": 2170.29
+    }
+  }
+}

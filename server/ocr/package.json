@@ -1,0 +1,1 @@
+{"name":"erth-ocr","private":true,"dependencies":{"@tesseract.js-data/ara":"1.0.0","@tesseract.js-data/eng":"1.0.0","tesseract.js":"7.0.0"}}

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "blue",
+    "kind": "document",
+    "ar": "ورقة من المصحف الأزرق",
+    "en": "Folio from the Blue Qur’an",
+    "date": "850–950",
+    "a": "كتابة ذهبية على رقّ مصبوغ بلون النيلة. يرجّح المتحف أن المخطوطة نُسخت في شمال أفريقيا بين النصف الثاني من القرن التاسع ومنتصف العاشر.",
+    "e": "Gold script on indigo parchment. The Met suggests North African origins between the second half of the ninth century and the mid-tenth.",
+    "credit": "The Metropolitan Museum of Art",
+    "license": "CC0",
+    "url": "https://www.metmuseum.org/art/collection/search/454662",
+    "rights": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "src": "/media/blue.jpg"
+  },
+  {
+    "id": "gate",
+    "kind": "image",
+    "ar": "باب اليمن",
+    "en": "Bab al-Yaman",
+    "date": "1999",
+    "a": "مدخل صنعاء القديمة في صورة التقطها جياليانغ غاو في سبتمبر. تتبع حركة المارّة أمام البوابة وصولًا إلى المباني خلف السور.",
+    "e": "Jialiang Gao photographed this entrance to the old city in September. Follow the street through the gateway into Sana’a.",
+    "credit": "Jialiang Gao · Wikimedia Commons",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bab_Al_Yemen_Sanaa_Yemen.jpg",
+    "rights": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "src": "/media/gate.jpg"
+  },
+  {
+    "id": "tower",
+    "kind": "image",
+    "ar": "بيوت صنعاء القديمة",
+    "en": "Sana’a skyline",
+    "date": "2008",
+    "a": "تأمّل تعاقب النوافذ والزخارف البيضاء على الواجهات في هذه اللقطة من صنعاء القديمة.",
+    "e": "Trace the rhythm of the windows and their white ornament in this view of Sana’a’s old city.",
+    "credit": "stepnout · Wikimedia Commons",
+    "license": "CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Old_Sana%27a_skyline.jpg",
+    "rights": "https://creativecommons.org/licenses/by/2.0/",
+    "src": "/media/tower.jpg"
+  },
+  {
+    "id": "market",
+    "kind": "image",
+    "ar": "سوق باب اليمن",
+    "en": "The gate bazaar",
+    "date": "2010",
+    "a": "صورة لسوق باب اليمن في صنعاء، التُقطت في الثالث عشر من مارس.",
+    "e": "A photograph of the bazaar at Bab al-Yaman in Sana’a on 13 March.",
+    "credit": "Okansoyluturk · Wikimedia Commons",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Bab_al-Yaman_-_Yemen_-_Sana%27a.jpg",
+    "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "src": "/media/market.jpg"
+  },
+  {
+    "id": "street",
+    "kind": "image",
+    "ar": "في شوارع صنعاء",
+    "en": "Streets of Sana’a",
+    "date": "2015",
+    "a": "مشهد من المدينة القديمة بعدسة رود وادينغتون. قارن تفاصيل الشارع بلقطة باب اليمن الأقدم في هذه المجموعة.",
+    "e": "Rod Waddington’s view of the old city. Compare the details here with the earlier view of the gate in this collection.",
+    "credit": "Rod Waddington · Wikimedia Commons",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Old_City,_Sana%C3%A1,_Yemen_(16481016932).jpg",
+    "rights": "https://creativecommons.org/licenses/by-sa/2.0/",
+    "src": "/media/street.jpg"
+  }
+]

@@ -1,0 +1,16 @@
+**/node_modules
+data
+.venv
+web/out
+web/.next
+screenshots
+.env
+*.log
+**/__pycache__
+web/test-results*
+.git
+.env.*
+**/*.sqlite*
+**/*.db
+**/*.key
+**/*.pem

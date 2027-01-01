@@ -1,0 +1,12 @@
+* text=auto
+*.cmd text eol=crlf
+*.onnx binary
+*.task binary
+*.wasm binary
+*.glb binary
+*.png binary
+*.jpg binary
+*.webp binary
+*.mp4 binary
+*.wav binary
+*.obj text eol=lf

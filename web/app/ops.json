@@ -1,0 +1,423 @@
+{
+  "restore": {
+    "ar": "ترميم محافظ",
+    "en": "Gentle restoration",
+    "kinds": "id",
+    "min": 0,
+    "max": 100,
+    "def": 55,
+    "a": "يعزز التباين المحلي ويقلل التحبب برفق.",
+    "e": "Lifts local contrast and gently reduces grain."
+  },
+  "light": {
+    "ar": "الإضاءة",
+    "en": "Brightness",
+    "kinds": "idv",
+    "min": -100,
+    "max": 100,
+    "def": 10
+  },
+  "contrast": {
+    "ar": "التباين",
+    "en": "Contrast",
+    "kinds": "idv",
+    "min": 10,
+    "max": 300,
+    "def": 115
+  },
+  "saturation": {
+    "ar": "التشبع",
+    "en": "Saturation",
+    "kinds": "iv",
+    "min": 0,
+    "max": 300,
+    "def": 112
+  },
+  "gamma": {
+    "ar": "غاما",
+    "en": "Gamma",
+    "kinds": "id",
+    "min": 20,
+    "max": 300,
+    "def": 110
+  },
+  "balance": {
+    "ar": "توازن الأبيض",
+    "en": "White balance",
+    "kinds": "id"
+  },
+  "equalize": {
+    "ar": "تسوية المدرج",
+    "en": "Equalize",
+    "kinds": "id"
+  },
+  "clahe": {
+    "ar": "تحسين التباين الموضعي",
+    "en": "CLAHE",
+    "kinds": "id",
+    "min": 1,
+    "max": 8,
+    "def": 2,
+    "a": "يزيد وضوح التفاصيل في كل منطقة على حدة.",
+    "e": "Enhances details in each region separately."
+  },
+  "denoise": {
+    "ar": "إزالة الضوضاء",
+    "en": "Denoise",
+    "kinds": "idav",
+    "min": 1,
+    "max": 30,
+    "def": 10
+  },
+  "sharpen": {
+    "ar": "زيادة الحدة",
+    "en": "Unsharp mask",
+    "kinds": "idv",
+    "min": 1,
+    "max": 250,
+    "def": 80
+  },
+  "median": {
+    "ar": "مرشّح الوسيط",
+    "en": "Median filter",
+    "kinds": "id",
+    "min": 1,
+    "max": 6,
+    "def": 1
+  },
+  "bilateral": {
+    "ar": "تنعيم يحفظ الحواف",
+    "en": "Bilateral filter",
+    "kinds": "id",
+    "min": 1,
+    "max": 15,
+    "def": 6
+  },
+  "blur": {
+    "ar": "تمويه غاوسي",
+    "en": "Gaussian blur",
+    "kinds": "id",
+    "min": 1,
+    "max": 15,
+    "def": 3
+  },
+  "scratch": {
+    "ar": "تقليل الخدوش الدقيقة",
+    "en": "Reduce fine scratches",
+    "kinds": "id",
+    "min": 10,
+    "max": 100,
+    "def": 40,
+    "a": "يقدّر مواضع الخطوط الساطعة. راجع التغييرات في التفاصيل.",
+    "e": "Estimates bright scratches. Check fine details."
+  },
+  "repair": {
+    "ar": "ترميم موضعي",
+    "en": "Spot inpainting",
+    "kinds": "id",
+    "min": 1,
+    "max": 20,
+    "def": 3,
+    "a": "حدّد مركز الترميم بالنقر على الصورة. نصف القطر نسبة من العرض.",
+    "e": "Click the image to locate a spot. Radius is a percentage of width."
+  },
+  "gray": {
+    "ar": "تدرج رمادي",
+    "en": "Grayscale",
+    "kinds": "idv"
+  },
+  "sepia": {
+    "ar": "بني عتيق",
+    "en": "Sepia",
+    "kinds": "i"
+  },
+  "negative": {
+    "ar": "عكس الألوان",
+    "en": "Negative",
+    "kinds": "id"
+  },
+  "red": {
+    "ar": "القناة الحمراء",
+    "en": "Red channel",
+    "kinds": "i"
+  },
+  "green": {
+    "ar": "القناة الخضراء",
+    "en": "Green channel",
+    "kinds": "i"
+  },
+  "blue": {
+    "ar": "القناة الزرقاء",
+    "en": "Blue channel",
+    "kinds": "i"
+  },
+  "bgr": {
+    "ar": "تبديل الأحمر والأزرق",
+    "en": "Swap red and blue",
+    "kinds": "i"
+  },
+  "hue": {
+    "ar": "درجة اللون",
+    "en": "Hue",
+    "kinds": "i",
+    "min": -180,
+    "max": 180,
+    "def": 10
+  },
+  "binary": {
+    "ar": "عتبة ثنائية",
+    "en": "Binary threshold",
+    "kinds": "id",
+    "min": 1,
+    "max": 254,
+    "def": 127
+  },
+  "edges": {
+    "ar": "اكتشاف الحواف",
+    "en": "Canny edges",
+    "kinds": "id",
+    "min": 10,
+    "max": 200,
+    "def": 50
+  },
+  "otsu": {
+    "ar": "عتبة أوتسو",
+    "en": "Otsu threshold",
+    "kinds": "id"
+  },
+  "threshold": {
+    "ar": "عتبة تكيفية",
+    "en": "Adaptive threshold",
+    "kinds": "id",
+    "min": 1,
+    "max": 30,
+    "def": 12
+  },
+  "paper": {
+    "ar": "اكتشاف حدود الورقة",
+    "en": "Paper perspective",
+    "kinds": "id"
+  },
+  "deskew": {
+    "ar": "تصحيح الميل",
+    "en": "Deskew",
+    "kinds": "id"
+  },
+  "shadows": {
+    "ar": "إزالة الظلال",
+    "en": "Remove shadows",
+    "kinds": "id"
+  },
+  "ocr": {
+    "ar": "استخراج النص العربي والإنجليزي",
+    "en": "Arabic and English OCR",
+    "kinds": "id",
+    "min": null,
+    "max": null,
+    "def": null,
+    "a": "استخراج محلي تقريبي. راجع الكلمات منخفضة الثقة مقابل الأصل.",
+    "e": "Local recognition. Check uncertain words against the original."
+  },
+  "crop": {
+    "ar": "قص منطقة",
+    "en": "Crop",
+    "kinds": "id",
+    "min": 1,
+    "max": 100,
+    "def": 75
+  },
+  "resize": {
+    "ar": "تغيير الحجم ٪",
+    "en": "Resize %",
+    "kinds": "id",
+    "min": 10,
+    "max": 300,
+    "def": 125
+  },
+  "rotate": {
+    "ar": "تدوير",
+    "en": "Rotate",
+    "kinds": "id",
+    "min": -180,
+    "max": 180,
+    "def": 90
+  },
+  "mirror": {
+    "ar": "انعكاس أفقي",
+    "en": "Flip horizontally",
+    "kinds": "idv"
+  },
+  "flip": {
+    "ar": "انعكاس رأسي",
+    "en": "Flip vertically",
+    "kinds": "idv"
+  },
+  "shift": {
+    "ar": "إزاحة أفقية ٪",
+    "en": "Offset X %",
+    "kinds": "id",
+    "min": -70,
+    "max": 70,
+    "def": 5
+  },
+  "shear": {
+    "ar": "إمالة أفقية",
+    "en": "Shear",
+    "kinds": "id",
+    "min": -50,
+    "max": 50,
+    "def": 10
+  },
+  "perspective": {
+    "ar": "تصحيح المنظور",
+    "en": "Perspective",
+    "kinds": "id",
+    "min": -40,
+    "max": 40,
+    "def": 12
+  },
+  "trim": {
+    "ar": "اقتطاع زمني",
+    "en": "Trim",
+    "kinds": "av",
+    "min": 0,
+    "max": 7200,
+    "def": 0
+  },
+  "volume": {
+    "ar": "مستوى الصوت ٪",
+    "en": "Volume %",
+    "kinds": "av",
+    "min": 0,
+    "max": 300,
+    "def": 110
+  },
+  "normalize": {
+    "ar": "توحيد مستوى الصوت",
+    "en": "Loudness normalization",
+    "kinds": "av"
+  },
+  "silence": {
+    "ar": "حذف الصمت",
+    "en": "Remove silence",
+    "kinds": "a"
+  },
+  "high": {
+    "ar": "تمرير الترددات العالية",
+    "en": "High-pass",
+    "kinds": "a",
+    "min": 20,
+    "max": 1500,
+    "def": 90
+  },
+  "low": {
+    "ar": "تمرير الترددات المنخفضة",
+    "en": "Low-pass",
+    "kinds": "a",
+    "min": 500,
+    "max": 20000,
+    "def": 7500
+  },
+  "bass": {
+    "ar": "الترددات المنخفضة",
+    "en": "Bass EQ",
+    "kinds": "a",
+    "min": -20,
+    "max": 20,
+    "def": 3
+  },
+  "treble": {
+    "ar": "الترددات الحادة",
+    "en": "Treble EQ",
+    "kinds": "a",
+    "min": -20,
+    "max": 20,
+    "def": 3
+  },
+  "speed": {
+    "ar": "السرعة ٪",
+    "en": "Speed %",
+    "kinds": "av",
+    "min": 50,
+    "max": 200,
+    "def": 110
+  },
+  "fadein": {
+    "ar": "تلاشي البداية",
+    "en": "Fade in",
+    "kinds": "a",
+    "min": 1,
+    "max": 12,
+    "def": 2
+  },
+  "fadeout": {
+    "ar": "تلاشي النهاية",
+    "en": "Fade out",
+    "kinds": "a",
+    "min": 1,
+    "max": 12,
+    "def": 2
+  },
+  "speech": {
+    "ar": "تفريغ الكلام",
+    "en": "Speech to text",
+    "kinds": "av"
+  },
+  "stabilize": {
+    "ar": "تقليل الاهتزاز",
+    "en": "Stabilize",
+    "kinds": "v"
+  },
+  "fps": {
+    "ar": "الإطارات في الثانية",
+    "en": "Frames per second",
+    "kinds": "v",
+    "min": 5,
+    "max": 60,
+    "def": 24
+  },
+  "resolution": {
+    "ar": "ارتفاع الفيديو",
+    "en": "Video height",
+    "kinds": "v",
+    "min": 144,
+    "max": 1080,
+    "def": 720
+  },
+  "frame": {
+    "ar": "استخراج إطار بالثانية",
+    "en": "Frame at second",
+    "kinds": "v",
+    "min": 0,
+    "max": 7200,
+    "def": 0
+  },
+  "extract": {
+    "ar": "استخراج الصوت",
+    "en": "Extract audio",
+    "kinds": "v"
+  },
+  "compress": {
+    "ar": "ضغط الفيديو",
+    "en": "Video compression",
+    "kinds": "v",
+    "min": 16,
+    "max": 40,
+    "def": 24
+  },
+  "mesh": {
+    "ar": "تحويل المجسم",
+    "en": "Convert mesh",
+    "kinds": "m"
+  },
+  "simplenormals": {
+    "ar": "تصحيح اتجاه الأسطح",
+    "en": "Repair normals",
+    "kinds": "m"
+  },
+  "analyze": {
+    "ar": "تحليل علمي",
+    "en": "Scientific analysis",
+    "kinds": "idavm"
+  }
+}
