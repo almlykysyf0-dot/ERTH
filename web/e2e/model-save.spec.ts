@@ -12,11 +12,22 @@ test('multi-view generation is temporary and a manual save reopens the exact GLB
   await page.goto('/#lab/model')
   await id('sample-angles').click()
   await id('hull-mode').click()
-  const built = page.waitForResponse((r) => new URL(r.url()).pathname === '/api/photo/depth')
+  // Chromium can evict a large response before response.body() reads it.
+  // Its fallback issues a GET, but generation is POST-only. Capture the real
+  // response before passing it unchanged to the viewer.
+  let original = Buffer.alloc(0) as Buffer
+  await page.route('**/api/photo/depth', async (route) => {
+    expect(route.request().method()).toBe('POST')
+    const response = await route.fetch()
+    expect(response.ok()).toBe(true)
+    original = await response.body()
+    await route.fulfill({ response })
+  })
   await id('build-views').click()
   await expect(id('3d-stage')).toHaveAttribute('data-mode', 'hull', { timeout: 30000 })
   await expect(id('view-front')).toHaveAttribute('aria-pressed', 'true')
-  const original = await (await built).body()
+  expect(original.subarray(0, 4).toString()).toBe('glTF')
+  expect(original.readUInt32LE(8)).toBe(original.length)
   await id('view-right').click()
   await id('wire-3d').click()
   const [download] = await Promise.all([page.waitForEvent('download'), id('download-3d').click()])
