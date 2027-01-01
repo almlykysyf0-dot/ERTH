@@ -31,7 +31,7 @@ const output = await build({
 const active = new Set(Object.keys(output.metafile.outputs).map((k) => k.replaceAll('\\', '/')))
 for (const name of readdirSync('out')) {
   if (
-    /^(account|chunk|common|info|library|model|motionStudio|modelLab|museum|photo|room|science|studio|workflow)-[A-Z0-9]{8}\.(js|css)(\.LEGAL\.txt)?$/.test(
+    /^(account|chunk|common|info|library|model|motionStudio|motionExport|STLExporter|GLTFExporter|three\.module|upscale|modelLab|museum|photo|room|science|studio|workflow)-[A-Z0-9]{8}\.(js|css)(\.LEGAL\.txt)?$/.test(
       name,
     ) &&
     !active.has('out/' + name.replace(/\.LEGAL\.txt$/, ''))
